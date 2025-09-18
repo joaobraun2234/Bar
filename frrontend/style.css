@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+}
+
+/* Tela SPA */
+.tela {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Tela 1 - Login estilo App */
+#tela1 {
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* gradiente como na imagem */
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    font-size: 1rem;
+    margin-bottom: 40px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+}
+
+.login-form input {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.btn-primary, .btn-facebook {
+    padding: 15px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: #2f3640;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #353b48;
+}
+
+.btn-facebook {
+    background-color: #3b5998;
+    color: #fff;
+}
+
+.btn-facebook:hover {
+    background-color: #344e86;
+}
+
+/* Tela 2 e 3 */
+.header-screen2, .header-screen3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    width: 100%;
+    background: #2f3640;
+    color: #fff;
+}
+
+.main-screen2, .main-screen3 {
+    padding: 20px;
+    width: 100%;
+    flex: 1;
+}
+
+.footer-screen2 {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    background: #2f3640;
+    color: #fff;
+    padding: 15px 0;
+    position: fixed;
+    bottom: 0;
+}
+
+.lista-locais {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-locais li {
+    background: #fff;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 15px;
+    color: #333;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}

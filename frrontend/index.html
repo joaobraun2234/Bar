@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Preto e Amarelo</title>
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body {background-color:#111;display:flex;justify-content:center;align-items:center;height:100vh;}
+    .screen {width:360px;max-width:95%;height:640px;background-color:#222;border-radius:20px;display:none;flex-direction:column;overflow-y:auto;box-shadow:0 0 20px #000;padding:20px;color:#fff;}
+    .screen.active {display:flex;}
+    img.logo {width:150px;margin-bottom:20px;}
+    input {width:100%;padding:12px;margin:10px 0;border:none;border-radius:12px;outline:none;background-color:#333;color:#fff;font-size:16px;}
+    button {width:100%;padding:12px;margin-top:15px;background-color:#FFD700;color:#111;border:none;border-radius:12px;font-weight:bold;cursor:pointer;transition:0.3s;font-size:16px;}
+    button:hover {background-color:#FFC200;}
+    #home-header {width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+    #home-header img {width:120px;}
+    .option-card {background-color:#333;border-radius:12px;padding:18px;text-align:center;color:#FFD700;font-weight:bold;cursor:pointer;transition:0.3s;margin-bottom:15px;width:100%;font-size:16px;}
+    .option-card:hover {background-color:#444;}
+    .content-screen h2 {margin-bottom:15px;color:#FFD700;text-align:center;font-size:22px;}
+    .back-btn {margin-top:15px;width:100%;background-color:#FFD700;color:#111;font-size:16px;}
+    .screen::-webkit-scrollbar {width:6px;}
+    .screen::-webkit-scrollbar-thumb {background-color:#FFD700;border-radius:10px;}
+</style>
+</head>
+<body>
+
+<!-- TELA DE LOGIN -->
+<div id="login-screen" class="screen active">
+    <img class="logo" src="https://via.placeholder.com/150x50/FFD700/111111?text=Logo+Bebida" alt="Logo Bebida">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Senha">
+    <button onclick="login()">Login</button>
+    <button style="margin-top:10px; background-color:#444; color:#FFD700;" onclick="showScreen('register-screen')">Cadastrar-se</button>
+</div>
+
+<!-- TELA DE CADASTRO -->
+<div id="register-screen" class="screen">
+    <img class="logo" src="https://via.placeholder.com/150x50/FFD700/111111?text=Logo+Bebida" alt="Logo Bebida">
+    <input type="text" id="name" placeholder="Nome Completo">
+    <input type="email" id="register-email" placeholder="Email">
+    <input type="password" id="register-password" placeholder="Senha">
+    <input type="password" id="register-confirm-password" placeholder="Confirmar Senha">
+    <button onclick="register()">Cadastrar</button>
+    <button class="back-btn" onclick="backToLogin()">Voltar</button>
+</div>
+
+<!-- TELA PRINCIPAL -->
+<div id="home-screen" class="screen">
+    <div id="home-header">
+        <img src="https://via.placeholder.com/120x40/FFD700/111111?text=Logo+Bebida" alt="Logo Bebida">
+        <button onclick="logout()">Sair</button>
+    </div>
+    <div id="home-content">
+        <div class="option-card" onclick="openScreen('bar-screen')">Bar</div>
+        <div class="option-card" onclick="openScreen('balada-screen')">Baladas</div>
+        <div class="option-card" onclick="openScreen('lanchonete-screen')">Lanchonetes</div>
+    </div>
+</div>
+
+<!-- TELA BAR -->
+<div id="bar-screen" class="screen content-screen">
+    <div id="home-header">
+        <img src="https://via.placeholder.com/120x40/FFD700/111111?text=Logo+Bebida" alt="Logo Bebida">
+        <button class="back-btn" onclick="backToHome()">Voltar</button>
+    </div>
+    <h2>Bar</h2>
+    <div class="option-card"><strong>Bar do Sol</strong><br>Endereço: Rua das Flores, 123<br>Avaliação: ⭐⭐⭐⭐☆</div>
+    <div class="option-card"><strong>Boteco da Lua</strong><br>Endereço: Avenida Central, 456<br>Avaliação: ⭐⭐⭐⭐</div>
+    <div class="option-card"><strong>Bar da Praia</strong><br>Endereço: Rua do Mar, 789<br>Avaliação: ⭐⭐⭐⭐⭐</div>
+    <div class="option-card"><strong>Pub do Amigo</strong><br>Endereço: Travessa do Sol, 321<br>Avaliação: ⭐⭐⭐☆</div>
+    <div class="option-card"><strong>Bar Estrela</strong><br>Endereço: Rua das Estrelas, 654<br>Avaliação: ⭐⭐⭐⭐☆</div>
+</div>
+
+<!-- TELA BALADAS -->
+<div id="balada-screen" class="screen content-screen">
+    <div id="home-header">
+        <img src="https://via.placeholder.com/120x40/FFD700/111111?text=Logo+Bebida" alt="Logo Bebida">
+        <button class="back-btn" onclick="backToHome()">Voltar</button>
+    </div>
+    <h2>Baladas</h2>
+    <div class="option-card"><strong>Balada Night</strong><br>Endereço: Avenida da Alegria, 101<br>Avaliação: ⭐⭐⭐⭐☆</div>
+    <div class="option-card"><strong>Club Energia</strong><br>Endereço: Rua da Música, 202<br>Avaliação: ⭐⭐⭐⭐⭐</div>
+    <div class="option-card"><strong>Dance House</strong><br>Endereço: Travessa do Ritmo, 303<br>Avaliação: ⭐⭐⭐⭐</div>
+    <div class="option-card"><strong>Vibe Club</strong><br>Endereço: Rua das Luzes, 404<br>Avaliação: ⭐⭐⭐⭐☆</div>
+    <div class="option-card"><strong>Balada Solar</strong><br>Endereço: Avenida Estrela, 505<br>Avaliação: ⭐⭐⭐⭐</div>
+</div>
+
+<!-- TELA LANCHONETES -->
+<div id="lanchonete-screen" class="screen content-screen">
+    <div id="home-header">
+        <img src="https://via.placeholder.com/120x40/FFD700/111111?text=Logo+Bebida" alt="Logo Bebida">
+        <button class="back-btn" onclick="backToHome()">Voltar</button>
+    </div>
+    <h2>Lanchonetes</h2>
+    <div class="option-card"><strong>Lanchonete Sabor</strong><br>Endereço: Rua do Lanche, 11<br>Avaliação: ⭐⭐⭐⭐☆</div>
+    <div class="option-card"><strong>Burguer House</strong><br>Endereço: Avenida do Hambúrguer, 22<br>Avaliação: ⭐⭐⭐⭐⭐</div>
+    <div class="option-card"><strong>Snack & Co</strong><br>Endereço: Travessa do Pão, 33<br>Avaliação: ⭐⭐⭐⭐</div>
+    <div class="option-card"><strong>Delícia Lanches</strong><br>Endereço: Rua do Queijo, 44<br>Avaliação: ⭐⭐⭐⭐☆</div>
+    <div class="option-card"><strong>Fast & Tasty</strong><br>Endereço: Avenida do Sabor, 55<br>Avaliação: ⭐⭐⭐⭐⭐</div>
+</div>
+
+<<script>
+    // CONFIGURAÇÃO DO SUPABASE
+    const SUPABASE_URL = "SUA_URL_DO_SUPABASE"; // coloque a URL do seu projeto
+    const SUPABASE_KEY = "SUA_CHAVE_PUBLICA";  // coloque a chave pública
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // FUNÇÕES DE NAVEGAÇÃO
+    function showScreen(screenId) {
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+    function backToHome() { showScreen('home-screen'); }
+    function backToLogin() { showScreen('login-screen'); }
+    function openScreen(screenId) { showScreen(screenId); }
+    function logout() { showScreen('login-screen'); }
+
+    // FUNÇÃO DE CADASTRO
+    async function register() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("register-email").value;
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("register-confirm-password").value;
+
+        if(!name || !email || !password || !confirmPassword){
+            alert("Preencha todos os campos!");
+            return;
+        }
+        if(password !== confirmPassword){
+            alert("As senhas não coincidem!");
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from('users')
+            .insert([{ name, email, password }]);
+
+        if(error){
+            alert("Erro ao cadastrar: " + error.message);
+        } else {
+            alert("Usuário cadastrado com sucesso!");
+            backToLogin();
+        }
+    }
+
+    // FUNÇÃO DE LOGIN
+    async function login() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        const { data, error } = await supabase
+            .from('users')
+            .select("*")
+            .eq('email', email)
+            .eq('password', password)
+            .single();
+
+        if(error || !data){
+            alert("Email ou senha incorretos!");
+        } else {
+            showScreen('home-screen');
+        }
+    }
+</script>
